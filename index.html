@@ -556,13 +556,15 @@ button.nxl{border-top:1px solid var(--line);margin-top:5px;padding-top:8px;min-h
 button:focus-visible,[data-a]:focus-visible{outline:2px solid #375d94;outline-offset:3px}
 @media(max-width:360px){.event-card .foot .bds{flex-basis:100%}.facts{gap:4px}.facts .s15{font-size:12px}}
 </style>
+<link rel="stylesheet" href="assets/huddle-brand.css">
+<link rel="stylesheet" href="assets/huddle-system.css">
 </head>
 <body>
 
 
 <div class="stage">
   <div class="side">
-    <h1>Huddle</h1>
+    <h1><img src="assets/huddle-logo.png" alt="Huddle" class="brand-logo"></h1>
     <p>Clickable prototype of Stella's first climbing night, from sign-up to playing again with the people she met.</p>
     <div class="jump" id="jump"></div>
     <p class="tip">Follow the black button on each screen to go through Stella's story. All names and games are sample data.</p>
@@ -692,7 +694,7 @@ Object.values(G).forEach(g=>{g.tags=g.tags||[];g.live=g.live||0});G.pickle.tags=
 const pubG=()=>Object.values(G).filter(g=>!g.priv);
 const dl=g=>S.bus?g.travel.replace(' by bus',' bus'):mi(g.dist);
 const busOk=g=>!S.bus||parseInt(g.travel)<=20;
-const START={sc:'intro',ii:0,stack:[],tab:'play',story:1,promise:false,watching:false,again:false,lives:{},allWeek:false,chip:'All',loc:{place:'U District',min:30},locTmp:null,notify:false,invited:{},packed:{},joinedOther:{},sheet:null,unread:true,people:false,inviteDone:false,mg:'Upcoming',q:'',imhere:false,flip:false,
+const START={sc:'intro',ii:0,stack:[],tab:'play',story:1,promise:false,again:false,lives:{},allWeek:false,chip:'All',loc:{place:'U District',min:30},locTmp:null,notify:false,invited:{},packed:{},joinedOther:{},sheet:null,unread:true,people:false,inviteDone:false,mg:'Upcoming',q:'',imhere:false,flip:false,
  ob:{sports:[],vibe:null,times:[],anyTime:false,campus:'University of Washington',home:null,min:null,locOn:false,newSp:{},moved:false,ask:''},after:{again:true,food:false,keep:true,ig:false},code:'',ff:false,hold:{},buddy:null,crewAdd:{},shareLoc:false,bus:false,poll:{v:[['priya','leo'],['kenji'],[]],mine:null,locked:false},planTmp:{sp:null,t:[]},chats:null,readc:{},pwTmp:null,typing:null,draft:'',ri:{},soon:null,checkin:null,checked:{},pair:{},pairTmp:{mode:null,who:null,link:false},shufDone:null};
 let S=JSON.parse(JSON.stringify(START));
 const view=document.getElementById('view');
@@ -711,13 +713,12 @@ function wall(w,h,seed=7){let r=seed;const rnd=()=>(r=r*16807%2147483647)/214748
   o+=`<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${a.toFixed(0)})"><path d="M${-s} ${-s*.3}C${-s} ${-s} ${s*.2} ${-s*1.1} ${s} ${-s*.4}S${s*.6} ${s} ${-s*.1} ${s*.8}S${-s} ${s*.4} ${-s} ${-s*.3}z" fill="${f}"/><circle cx="${(s*.1).toFixed(1)}" cy="0" r="${(s*.18).toFixed(1)}" fill="rgba(0,0,0,.18)"/></g>`}
  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${o}</svg>`}
 function pattern(sp,w,h){
- if(sp==='Climbing'&&h>150)return wall(w,h);
+ if(sp==='Climbing')return '';
  if(sp!=='Climbing'&&w/h>1.6){const st='stroke="rgba(255,255,255,.6)" stroke-width="2" fill="none"';
   if(sp==='Pickleball'||sp==='Tennis'||sp==='Badminton')return `<svg width="${w}" height="${h}" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice"><rect x="40" y="14" width="120" height="52" rx="2" ${st}/><path d="M100 14v52M40 40h120M70 14v52M130 14v52" ${st}/><circle cx="150" cy="24" r="5" fill="rgba(255,255,255,.75)"/></svg>`;
   if(sp==='Running')return `<svg width="${w}" height="${h}" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice"><path d="M-10 70C40 20 160 20 210 70M-10 82C40 32 160 32 210 82M-10 58C40 8 160 8 210 58" ${st}/></svg>`;
   if(sp==='Volleyball')return `<svg width="${w}" height="${h}" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice"><path d="M0 52h200" ${st}/><path d="M20 44h160" stroke="rgba(255,255,255,.45)" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="150" cy="26" r="13" ${st}/><path d="M137 22c8 2 18-2 24-8M139 33c9-4 17 0 21 5" ${st}/></svg>`;
   return `<svg width="${w}" height="${h}" viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice"><path d="M100 0v80M0 40h200" ${st}/><circle cx="100" cy="40" r="16" ${st}/><path d="M0 10a40 30 0 0 1 0 60M200 10a40 30 0 0 0 0 60" ${st}/></svg>`}
- if(sp==='Climbing')return `<svg width="${w}" height="${h}" viewBox="0 0 352 112" preserveAspectRatio="xMidYMid slice"><path d="M250 14c14-6 30 2 32 15s-10 22-24 21-22-8-23-17 3-15 15-19z" fill="#FFB199"/><path d="M300 60c10-8 26-6 30 6s-4 26-18 27-22-6-23-15 3-12 11-18z" fill="#E85C3C"/><path d="M200 74c8-5 20-2 22 7s-6 16-15 16-15-5-15-11 2-8 8-12z" fill="#FFC9B8"/><path d="M150 34c7-4 16 0 17 7s-5 12-12 12-11-4-11-9 1-6 6-10z" fill="#E85C3C"/><path d="M100 82c6-3 14 0 14 6s-4 9-10 9-9-3-9-7 1-5 5-8z" fill="#FFB199"/><circle cx="262" cy="31" r="4" fill="#C9472A"/><circle cx="312" cy="76" r="4" fill="#FFD3C4"/></svg>`;
  if(sp==='Pickleball'||sp==='Tennis'||sp==='Badminton')return `<svg width="${w}" height="${h}" viewBox="0 0 52 52" preserveAspectRatio="xMidYMid slice"><rect x="9" y="11" width="34" height="30" rx="2" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2"/><path d="M26 11v30M9 26h34" stroke="rgba(255,255,255,.65)" stroke-width="2"/></svg>`;
  if(sp==='Running')return `<svg width="${w}" height="${h}" viewBox="0 0 52 52" preserveAspectRatio="xMidYMid slice"><path d="M-6 38c14-18 50-18 64 0M-6 46c14-18 50-18 64 0M-6 30c14-18 50-18 64 0" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="2"/></svg>`;
  if(sp==='Volleyball')return `<svg width="${w}" height="${h}" viewBox="0 0 52 52" preserveAspectRatio="xMidYMid slice"><circle cx="26" cy="26" r="13" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/><path d="M13 22c8 2 19-2 25-9M15 33c9-4 19 0 23 6" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2"/></svg>`;
@@ -756,12 +757,12 @@ function fitIntro(){const h=document.querySelector('#intro .hero'),b=document.qu
 addEventListener('resize',()=>{if(S.sc==='intro')fitIntro()});
 function scrIntro(){const i=S.ii,t=INTRO[i];
  const ctr=i<2?`<div class="row-b">${btn('g','M','Skip','skip')}${btn('p','L','Next','inext','','','" style="width:140px')}</div>`:btn('p','L','Get started','go','ob1','','w');
- return {full:1,html:`<div class="intro" id="intro"><div class="ihead">Huddle</div><div class="hero" key="${i}">${introHero(i)}</div><div class="ibottom"><div class="itext"><div class="h30">${t[0]}</div><div class="sub">${t[1]}</div></div><div class="dots">${[0,1,2].map(k=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>${ctr}</div></div>`,after:fitIntro}}
+ return {full:1,html:`<div class="intro" id="intro"><div class="ihead"><img src="assets/huddle-logo.png" alt="Huddle" class="brand-logo"></div><div class="hero" key="${i}">${introHero(i)}</div><div class="ibottom"><div class="itext"><div class="h30">${t[0]}</div><div class="sub">${t[1]}</div></div><div class="dots">${[0,1,2].map(k=>`<i class="${k===i?'on':''}"></i>`).join('')}</div>${ctr}</div></div>`,after:fitIntro}}
 function scrEmail(){return {html:`${topbar(backB())}<div class="h30" style="margin-top:8px">What's your school email?</div><div class="sub" style="margin-top:8px">We'll send a code to check you're a student.</div><div style="margin-top:24px"><label class="cap" for="em" style="font-weight:500">School email</label><input id="em" class="inp" type="email" value="stella@uw.edu" style="margin-top:6px" autocomplete="email"></div>`,foot:btn('p','L','Send code','go','code','','w')}}
 function scrCode(){const d=S.code.split('');return {html:`${topbar(backB())}<div class="h30" style="margin-top:8px">Check your email</div><div class="sub" style="margin-top:8px">Enter the 6-digit code we sent to stella@uw.edu.</div><div class="codes">${[0,1,2,3,4,5].map(k=>`<span class="${d[k]?'f':''}${d[k]&&k===d.length-1?' n':''}">${d[k]||''}</span>`).join('')}</div><div style="text-align:center;margin-top:20px">${btn('t','M','Resend code','toast','New code sent')}</div>`,after:runCode}}
 function runCode(){if(S.codeRun)return;S.codeRun=1;const c='482915';let k=0;const t=setInterval(()=>{if(S.sc!=='code'){clearInterval(t);S.codeRun=0;return}S.code=c.slice(0,++k);render();if(k>=6){clearInterval(t);setTimeout(()=>{S.codeRun=0;if(S.sc==='code'){S.signed=true;S.stack=['intro','ob1','obhow','ob2','ob3'];S.sc=S.ob.min?'ob4':'ob1';render('push')}},500)}},140)}
 const OBN=5;
-function obHead(n,t,s){return `<div class="row-b" style="height:44px">${backB()}<span class="cap" style="font-weight:500">Step ${n} of ${OBN}</span></div><div class="prog">${[1,2,3,4,5].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</div><div class="h30" style="margin-top:20px">${t}</div><div class="sub" style="margin-top:8px">${s}</div><div style="height:28px"></div>`}
+function obHead(n,t,s){return `<div class="row-b" style="height:44px">${backB()}<span class="cap" style="font-weight:500">Step ${n} of ${OBN}</span></div><div class="prog">${[1,2,3,4,5].map(k=>`<i class="${k<=n?'on':''}"></i>`).join('')}</div><div class="h30" style="margin-top:20px">${t}</div>${s?`<div class="sub" style="margin-top:8px">${s}</div>`:''}<div style="height:28px"></div>`}
 function obFoot(ok,hint,a,label='Continue',extra=''){return `${extra}<div class="cap fhint" style="text-align:center;margin-bottom:8px;min-height:18px">${ok?'':hint}</div><button class="btn p L w" id="obnext" data-a="${a}" ${ok?'':'disabled'}><span>${label}</span></button>`}
 const q=(t,h,first)=>`<div class="q" style="${first?'margin-top:0':''}"><div class="qt">${t}</div>${h?`<div class="qh">${h}</div>`:''}</div>`;
 const radio=on=>`<span class="rad ${on?'on':''}"></span>`;
@@ -770,19 +771,20 @@ const check=on=>`<span class="tog ${on?'on':''}">${on?ic('check',14,2.6):''}</sp
 function stile(x){const on=S.ob.sports.includes(x[0]),n=nearN(x[0]);return `<button class="stile2 ${on?'on':''}" data-a="obsport" data-v="${x[0]}" data-cat="${x[3]}" data-name="${x[0].toLowerCase()}" style="background:${x[2]}" aria-pressed="${on}">${pattern(x[0],120,112).replace('<svg','<svg class="pat"')}<span class="sic">${ic(x[1],24,1.8)}</span><span class="ck">${ic('check',14,2.8)}</span><span class="snm">${x[0]}</span></button>`}
 function ob1Status(){const n=S.ob.sports.length;return n===0?'Pick at least one sport.':`${n} selected`}
 function scrOb1(){const cats=['All','Team','Racket','Outdoor','Fitness'],c=S.obCat||'All';
- return {html:obHead(1,'What do you play?','Pick everything you enjoy or want to try.').replace('<div style="height:28px"></div>','<div style="height:20px"></div>')+
- `<div class="sfield"><span>${ic('search',20)}</span><input id="sq1" placeholder="Search or add a sport" autocomplete="off" value="${(S.obQ||'').replace(/"/g,'')}"></div>
+ return {html:obHead(1,'What do you play?','').replace('<div style="height:28px"></div>','<div style="height:20px"></div>')+
+ `<div class="sfield"><span>${ic('search',20)}</span><input id="sq1" placeholder="Search sports" autocomplete="off" value="${(S.obQ||'').replace(/"/g,'')}"></div>
  <div class="chips" style="margin-top:12px">${cats.map(x=>`<button class="chip ${c===x?'on':''}" data-a="obcat" data-v="${x}">${x}</button>`).join('')}</div>
- <div class="sgrid2" id="sg">${SPORTS.map(stile).join('')}<button class="stile2 add" id="addsp" data-a="obadd" hidden><span class="sic">${ic('plus',24,1.8)}</span><span class="snm" id="addname">Add a sport</span></button></div>`,
+ <div class="sgrid2" id="sg">${[...SPORTS].sort((a,b)=>a[0].localeCompare(b[0],'en')).map(stile).join('')}</div>`,
  foot:`<div class="cap fhint" id="obstat" style="text-align:center;margin-bottom:8px;min-height:18px"><span id="obstatt">${ob1Status()}</span></div><button class="btn p L w" id="obnext" data-a="gohow" ${S.ob.sports.length?'':'disabled'}><span>Continue</span></button>`,after:filterOb1}}
 function filterOb1(){const g=document.getElementById('sg');if(!g)return;const qv=(S.obQ||'').trim().toLowerCase(),c=S.obCat||'All';let shown=0;
- g.querySelectorAll('.stile2:not(.add)').forEach(t=>{const ok=(c==='All'||t.dataset.cat===c||t.dataset.cat==='Added')&&(!qv||t.dataset.name.includes(qv));t.hidden=!ok;if(ok)shown++});
- const add=document.getElementById('addsp');const exact=SPORTS.some(x=>x[0].toLowerCase()===qv);add.hidden=!qv||exact;if(qv)document.getElementById('addname').textContent='Add "'+S.obQ.trim()+'"'}
+ g.querySelectorAll('.stile2').forEach(t=>{const ok=(c==='All'||t.dataset.cat===c)&&(!qv||t.dataset.name.includes(qv));t.hidden=!ok;if(ok)shown++});
+}
 function ob1Update(){const n=S.ob.sports.length;document.getElementById('obstatt').textContent=ob1Status();const b=document.getElementById('obnext');n?b.removeAttribute('disabled'):b.setAttribute('disabled','')}
 /* step 2: how you play */
-function scrObHow(){const o=S.ob,V=[['fun','Just for fun','Casual games, no score pressure','smile'],['comp','A bit competitive','Faster pace, still friendly','flame']];
- return {html:obHead(2,'How do you like to play?','So your first games feel just right.')+q('What kind of games?','',1)+`<div style="display:grid;gap:10px">${V.map(v=>`<button class="ocard ${o.vibe===v[0]?'on':''}" data-a="obvibe" data-v="${v[0]}"><span class="oic">${ic(v[3],22)}</span><div style="flex:1"><div class="s16">${v[1]}</div><div class="cap">${v[2]}</div></div>${radio(o.vibe===v[0])}</button>`).join('')}</div>`+
- q('How new are you to each?','Hosts pair new players with someone patient.')+`<div class="card" style="padding:0 16px">${o.sports.map(x=>`<div class="lrow" style="min-height:60px">${ic((SP[x]||{ic:'ball'}).ic,20)}<span style="flex:1;font-size:15px;font-weight:500">${x}</span><div class="seg" style="height:36px;width:176px;padding:3px">${[['new','New to it'],['before','Played']].map(v=>`<button style="font-size:13px" class="${o.newSp[x]===v[0]?'on':''}" data-a="obnewsp" data-v="${x}|${v[0]}">${v[1]}</button>`).join('')}</div></div>`).join('')}</div>`,
+function scrObHow(){const o=S.ob,V=[['fun','Just for fun','smile'],['comp','A bit competitive','flame']];
+ o.sports.forEach(x=>{if(o.newSp[x]!=='new'&&o.newSp[x]!=='before')o.newSp[x]='new'});
+ return {html:obHead(2,'How do you like to play?','So your first games feel just right.')+q('What kind of games?','',1)+`<div class="play-preferences">${V.map(v=>`<button class="ocard ${o.vibe===v[0]?'on':''}" data-a="obvibe" data-v="${v[0]}" aria-pressed="${o.vibe===v[0]}"><span class="oic">${ic(v[2],22)}</span><div class="s16">${v[1]}</div>${radio(o.vibe===v[0])}</button>`).join('')}</div>`+
+ q('How new are you to each?','')+`<div class="card experience-options" style="padding:0 16px">${o.sports.map(x=>`<div class="lrow">${ic((SP[x]||{ic:'ball'}).ic,20)}<span class="experience-sport">${x}</span><div class="seg">${[['new','Beginner'],['before','Experienced']].map(v=>`<button class="${o.newSp[x]===v[0]?'on':''}" data-a="obnewsp" data-v="${x}|${v[0]}" aria-pressed="${o.newSp[x]===v[0]}">${v[1]}</button>`).join('')}</div></div>`).join('')}</div>`,
  foot:obFoot(!!o.vibe,'Pick what kind of games you like.','go2')}}
 /* step 3: times */
 function scrOb2(){const o=S.ob,T=[['Weekday mornings','Mon to Fri, 7 to 11 AM','sun'],['Weekday evenings','Mon to Fri, 5 to 9 PM','moon'],['Friday night','After 6 PM','sparkle'],['Saturday','Morning to evening','cal'],['Sunday','Morning to evening','cal']];
@@ -837,7 +839,7 @@ function fcard(){const g=G.climb,st=S.story;let right,l1='Hosted by Maya',l2,l2c
  if(st===4){right=S.again?`<span class="pill gr">${ic('check',13,2.4)}Going</span>`:`<span class="pill k">2 spots left</span>`;ids=['priya','leo','maya'];l1='Next Tuesday, 7 PM';l2='Priya and Leo are going again';foot=`<span class="k15">Every Tuesday</span>${S.again?bd('free',"You're in",'check'):btn('p','M','Join again','join','climb')}`}
  return `<div class="card fc tap event-card" data-a="open" data-v="climb"><div class="cov" style="background:#FF7A59">${eventPhoto(g)}${right}</div><div class="fb">${eventMeta(g)}<div class="socr">${stk(ids,36,'maya')}<div style="flex:1;min-width:0">${st===4?'':`<div class="s15">${l1==='Hosted by Maya'?'Hosted by <strong>Maya</strong>':l1}</div>`}<div class="cap ${l2c}" style="font-size:13px">${l2}</div></div>${st===3&&S.imhere?btn('s','S','Message','go','chat:priya','chat'):''}</div><div class="foot">${foot}</div>${st===4?`<div class="event-footnote">${l1}</div>`:''} </div></div>`}
 function liveCard(g,w){const ls=S.lives[g.id],h=P[g.host];const pillb=(t,i)=>`<span class="btn M" style="background:#E3F5EA;color:#1F7A4D">${ic(i,18)}<span>${t}</span></span>`;
- const a=ls==='watching'?`<div class="grid2">${pillb('Watching','eye')}${btn('p','M','Join in','join',g.id)}</div>`:ls==='joined'?`<div class="grid2">${pillb("You're in",'check')}${btn('s','M','Directions','sheet','dir:'+g.id,'nav')}</div>`:`<div class="grid2">${btn('s','M','Come watch','watch',g.id,'eye')}${btn('p','M','Join now','join',g.id)}</div>`;
+ const a=ls==='joined'?`<div class="grid2">${pillb("You're in",'check')}${btn('s','M','Directions','sheet','dir:'+g.id,'nav')}</div>`:btn('p','M','Join now','join',g.id,'','w');
  return `<div class="card tap" style="padding:14px;${w?'width:'+w+'px;flex:none;scroll-snap-align:start':''}" data-a="open" data-v="${g.id}"><div style="display:flex;gap:14px;align-items:flex-start">${tile(g)}<div style="flex:1;min-width:0">${bd('live','Live · 10 min in')}<div class="s16" style="margin-top:6px">${g.t}</div><div class="cap" style="font-size:14px;line-height:20px"><b style="font-weight:500;color:#3A404B">${mi(g.dist)}</b> · ${g.place}</div><div class="cap">${h.f} hosts · ${g.spots} spots left</div></div></div><div style="margin-top:14px">${a}</div></div>`}
 function mcard(g){const h=P[g.host],urg=g.tags.includes('beginner')?`<span class="pill" style="top:10px;right:10px;height:24px;font-size:11px;background:#E8EEFF;color:#2747A8">${Math.min(2,g.spots)} first-timer spots</span>`:g.spots<=2?`<span class="pill k" style="top:10px;right:10px;height:24px;font-size:11px">${g.spots} spots left</span>`:'';
  return `<div class="card mc tap event-card" data-a="open" data-v="${g.id}"><div class="cov">${eventPhoto(g)}${gstate(g)==='going'?`<span class="pill gr">${ic('check',13)}Going</span>`:`<span class="pill k">${g.spots} spots left</span>`}</div><div class="fb">${eventMeta(g)}<div class="socr">${stk([...new Set([g.host,...g.going])].slice(0,3),27)}<div style="flex:1"><div class="s15">Hosted by <strong>${h.f}</strong></div><div class="cap">${g.tags.includes('beginner')?'First-timers welcome':g.n+' people going'}</div></div></div><div class="foot"><span class="bds">${eventTags(g)}</span>${gstate(g)==='going'?btn('p','M','View game','open',g.id):btn('p','M','Join game','join',g.id)}</div></div></div>`}
@@ -877,7 +879,7 @@ function scrPlay(){const st=S.story,o=S.ob,all=pubG().filter(g=>chipOk(g.sp)&&in
  ${S.chip==='All'?tryNew():''}
  <div class="card" style="padding:16px;margin-top:24px"><div class="s16">${nn}</div><div class="sub" style="margin-top:2px">${S.notify?"We'll ping you when one opens.":'Get a ping when a new one opens near you.'}</div><div class="grid2" style="margin-top:12px">${btn('t','M','Host a game','hostgame','','plus')}${S.notify?btn('s','M','Notifications on','notify','','check'):btn('s','M','Notify me','notify','','bell')}</div></div>`}}
 /* ---------- game page ---------- */
-function gstate(g){if(g.id==='climb'){if(S.story===1)return S.watching?'watching':'open';if(S.story===4)return S.again?'going':'open';return 'going'}if(g.live)return S.lives[g.id]==='joined'?'going':S.lives[g.id]==='watching'?'watching':'open';return S.joinedOther[g.id]?'going':'open'}
+function gstate(g){if(g.id==='climb'){if(S.story===1)return 'open';if(S.story===4)return S.again?'going':'open';return 'going'}if(g.live)return S.lives[g.id]==='joined'?'going':'open';return S.joinedOther[g.id]?'going':'open'}
 function venueArt(g){if(g.sp==='Climbing')return `<svg viewBox="0 0 320 120" width="100%" height="120" preserveAspectRatio="xMidYMid slice"><rect width="320" height="120" fill="#DDE6EF"/><rect x="40" y="28" width="240" height="92" fill="#F7F8FA"/><rect x="40" y="20" width="240" height="14" fill="#3A404B"/><text x="160" y="31" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="Inter">VERTICAL WORLD</text><rect x="58" y="46" width="90" height="56" rx="3" fill="#C9D7E4"/><rect x="172" y="46" width="90" height="56" rx="3" fill="#C9D7E4"/>${[[70,58,'#FF7A59'],[96,72,'#9BD43A'],[120,56,'#5AA9FF'],[84,88,'#FFC93C'],[134,84,'#FF7A59'],[186,60,'#5AA9FF'],[210,80,'#FF7A59'],[236,62,'#9BD43A'],[248,90,'#FFC93C'],[198,94,'#9BD43A']].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="${p[2]}"/>`).join('')}<rect x="150" y="80" width="20" height="40" fill="#3A404B"/></svg>`;
  return `<svg viewBox="0 0 320 120" width="100%" height="120" preserveAspectRatio="xMidYMid slice"><rect width="320" height="120" fill="#CFE6D2"/><rect x="60" y="22" width="200" height="80" rx="4" fill="${SP[g.sp].c}" opacity=".75"/><rect x="72" y="32" width="176" height="60" fill="none" stroke="#fff" stroke-width="2"/><path d="M160 32v60" stroke="#fff" stroke-width="2"/><circle cx="30" cy="30" r="14" fill="#9CC9A3"/><circle cx="292" cy="96" r="16" fill="#9CC9A3"/></svg>`}
 /* ---------- pairing: every game has a format ---------- */
@@ -935,9 +937,8 @@ function runShuffle(id){S.shufDone=null;setTimeout(()=>{if(S.sheet==='shuf:'+id)
 function scrGame(id){const g=G[id],h=P[g.host],st=gstate(g),c=SP[g.sp].c;
  const urg=g.live?bd('live','Live · 10 min in'):`<span class="bd" style="background:#0E1116;color:#fff">${g.spots} spots left</span>`;
  let foot;
- if(st==='open')foot=`<div class="cap" style="text-align:center;margin-bottom:10px">${g.spots} spots left · ${g.price?'$'+g.price+' at the court':'free to cancel'}</div><div class="grid2">${btn('s','L','Come watch','watch',id,'eye')}${btn('p','L',g.live?'Join now':'Join game','join',id)}</div>`;
+ if(st==='open')foot=`<div class="cap" style="text-align:center;margin-bottom:10px">${g.spots} spots left · ${g.price?'$'+g.price+' at the court':'free to cancel'}</div>${btn('p','L',g.live?'Join now':'Join game','join',id,'','w')}`;
  if(st==='going')foot=`<div class="cap" style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:10px;color:#1F7A4D;font-weight:600">${ic('check',14,2.4)}<span>You're going · <span style="font-weight:400;color:#5B6270">${h.f} knows you're coming</span></span></div>${g.live?btn('s','L','Directions','sheet','dir:'+id,'nav','w'):(id==='climb'&&S.story===3)?btn('p','L',"I'm here",'go','gameday','hand','w'):(S.soon===id&&!S.checked[id])?btn('p','L',"I'm here",'checkin',id,'hand','w'):btn('s','L','Add to calendar','toast','Added to your calendar','calAdd','w')}`;
- if(st==='watching')foot=`<div class="cap" style="text-align:center;margin-bottom:10px">${h.f} knows you're coming to watch.</div><div class="grid2"><span class="btn L" style="background:#E3F5EA;color:#1F7A4D">${ic('eye',18)}<span>Watching</span></span>${btn('p','L','Join in','join',id)}</div>`;
  const sec=(t,r='')=>`<div class="row-b sec"><span class="h20">${t}</span>${r}</div>`;
  return {sb:'clear',html:`<div class="gcov" style="background:${c}">${eventPhoto(g)}</div><div class="gtop">${backB()}${ibtn('more','sheet','safety')}</div>
  <div style="margin-top:20px" class="bds"><span class="bd neu">${ic(SP[g.sp].ic,13)}${g.sp}</span>${g.vibe==='competitive'?bd('neu','Competitive','flame'):''}${urg}</div>
@@ -1044,8 +1045,6 @@ function scrMy(){const h=hist(),nx=upNext();
  let b=`<div class="h30" style="margin-top:6px">Games</div>${weekStrip()}${sec2('Up next')}`;
  b+=nx?nextCard(nx):`<div class="card" style="padding:28px 20px;text-align:center"><div class="circ" style="margin:0 auto 12px">${ic('cal',26)}</div><div class="s16">Nothing booked yet</div><div class="cap" style="margin:4px auto 0;max-width:250px;font-size:14px;line-height:20px">Join a game and it shows up here with when to leave and what to bring.</div><div style="margin-top:16px">${btn('s','M','Find a game','tab','play')}</div></div>`;
  if(later.length)b+=sec2('Later this week')+later.map(k=>grow(G[k],`<b>${when(G[k])}</b> · ${G[k].place}`,'')).join('');
- const watch=[];if(S.watching&&S.story===1)watch.push('climb');Object.keys(S.lives).filter(k=>S.lives[k]==='watching').forEach(k=>watch.push(k));
- if(watch.length)b+=sec2('Watching')+watch.map(k=>grow(G[k],`<b>${when(G[k])}</b> · ${P[G[k].host].f} knows you're coming`,bd('neu','Watching','eye'))).join('');
  if(S.ff)b+=sec2('Waitlist',"We'll ping you if a spot opens.")+grow(G.volley,"<b>Sun 11 AM</b> · Golden Gardens",bd('neu',"You're #2"));
  const reg=regulars();if(reg)b+=sec2('Your regulars','Same game, same people. That\'s how strangers become friends.')+`<div class="card" style="padding:2px 16px">${reg}</div>`;
  if(h.games){const rows=S.ff?[['climb','Last Tuesday · 6 people','Great partner'],['run','Saturday · 12 people','Fun to run with'],['picklebeg','2 weeks ago · with Rosa, Mei +5','']]:[['climb','Last Tuesday · 4 people','Great partner']];
@@ -1126,7 +1125,6 @@ function sheetHTML(){if(!S.sheet){lastSheet=null;return ''}const an=S.sheet!==la
  if(k==='shuf'){h=shufSheet(arg);if(an)runShuffle(arg)}
  if(k==='promise')h=head('Before your first game','Three things that make Huddle work.')+`<div class="card" style="padding:4px 16px;margin-top:16px;background:#F3F4F6;border:0">${[['timer','Show up, or cancel early','So someone else gets your spot'],['users','Welcome new players','Everyone starts somewhere'],['shield','Respect hosts and the space','Venues let us play because of this']].map(x=>`<div class="info" style="padding:10px 0">${ic(x[0],22)}<div><div class="s15">${x[1]}</div><div class="cap">${x[2]}</div></div></div>`).join('')}</div><div style="margin-top:18px">${btn('p','L','I promise and join','promise','','','w')}</div><div style="text-align:center;margin-top:6px">${btn('g','M','Not now','closeSheet')}</div>`;
  if(k==='in'){const g=G[arg],h2=P[g.host];h=`<div style="text-align:center"><div style="width:64px;height:64px;border-radius:32px;background:#E3F5EA;color:#1F7A4D;display:grid;place-items:center;margin:4px auto 14px;animation:pop .25s ease-out">${ic('check',32,2.4)}</div><div class="h24">You're in, Stella</div><div class="sub" style="margin-top:6px">${h2.f} knows you're coming.${g.id==='climb'?" She'll meet you at the front desk.":''}</div></div><div class="card" style="padding:14px;margin-top:16px"><div class="k15">${g.day} ${g.time}</div><div class="cap">${g.venue}</div></div>${(()=>{const pr=S.pair[g.id]||{};return `<div class="info" style="margin-top:10px;color:#3A404B;font-size:14px">${ic(pr.who?'users':'shuffle',18)}<span>${pr.who?`We'll keep you and ${P[pr.who].f} together.`:pr.link?"Invite sent. You'll stay together once they join.":"You'll be paired when you check in."}</span></div>`})()}<div style="margin-top:18px">${btn('p','L','Done','indone',g.id,'','w')}</div><div style="text-align:center;margin-top:6px">${btn('g','M','Add to calendar','toast','Added to your calendar','calAdd')}</div>`}
- if(k==='watch'){const g=G[arg],h2=P[g.host];h=head(`${h2.f} knows you're coming`,g.live?'Watch from the sideline bench. Join in anytime.':`Watch from the side on ${g.day}. Join in anytime.`)+`<div class="info" style="margin-top:12px;color:#3A404B;font-weight:500;font-size:14px">${ic('pin',18)}<span>${g.place} · ${mi(g.dist)} · ${g.travel}</span></div><div style="margin-top:16px">${g.live?btn('p','L','Directions','toast','Opening Maps','nav','w'):btn('p','L','Add to calendar','toast','Added to your calendar','calAdd','w')}</div><div style="text-align:center;margin-top:6px">${btn('g','M','Done','closeSheet')}</div>`}
  if(k==='livejoin'){const g=G[arg];h=head(g.id==='hoops'?'Head to court 3':'Head to '+g.place,`${P[g.host].f}'s hosting. Look for the Huddle flag.`)+`<div class="info" style="margin-top:12px;color:#3A404B;font-weight:500;font-size:14px">${ic('pin',18)}<span>${g.place} · ${mi(g.dist)} · ${g.travel}</span></div><div style="margin-top:16px">${btn('p','L','Directions','toast','Opening Maps','nav','w')}</div><div style="text-align:center;margin-top:6px">${btn('g','M','Done','closeSheet')}</div>`}
  if(k==='dir'){const g=G[arg];h=head(g.venue,g.addr)+`<div style="border-radius:14px;overflow:hidden;margin-top:14px">${venueArt(g)}</div><div class="info" style="margin-top:10px;color:#3A404B;font-weight:500;font-size:14px">${ic('nav',18)}<span>${mi(g.dist)} · ${g.travel}</span></div><div style="margin-top:14px">${btn('p','L','Open in Maps','toast','Opening Maps','nav','w')}</div>`}
  if(k==='cant'){const g=G[arg];h=head("Can't make it?",`Your spot goes to the next person on the waitlist, and ${P[g.host].f} gets a heads-up. No penalty.`)+`<div class="grid2" style="margin-top:20px">${btn('s','L','Keep my spot','closeSheet')}${btn('p','L','Free my spot','leave',arg)}</div>`}
@@ -1190,7 +1188,7 @@ const back=()=>{S.sc=S.stack.pop()||S.tab;S.sheet=null;render('fade')};
 const setTab=t=>{S.tab=t;S.sc=t;S.stack=[];S.sheet=null;render('fade')};
 function doJoin(id){const g=G[id];
  if(g.live){S.lives[id]='joined';S.sheet='shuf:'+id;return render()}
- if(id==='climb'){if(S.story===4){S.again=true;S.sheet=null;render();return toast("You're in for next Tuesday.")}S.story=3;S.imhere=false;S.flip=false;S.watching=false;S.sheet='in:climb';return render()}
+ if(id==='climb'){if(S.story===4){S.again=true;S.sheet=null;render();return toast("You're in for next Tuesday.")}S.story=3;S.imhere=false;S.flip=false;S.sheet='in:climb';return render()}
  S.joinedOther[id]=true;S.soon=id;S.sheet='in:'+id;render()}
 function act(a,v,el){
  switch(a){
@@ -1206,7 +1204,6 @@ function act(a,v,el){
  case 'inext':S.ii=Math.min(2,S.ii+1);render();break;
  case 'obsport':{const s=S.ob.sports,i=s.indexOf(v);i>=0?s.splice(i,1):s.push(v);const on=i<0;el.classList.toggle('on',on);el.setAttribute('aria-pressed',on);el.classList.remove('pop');void el.offsetWidth;if(on)el.classList.add('pop');ob1Update();break}
  case 'obcat':S.obCat=v;document.querySelectorAll('[data-a=obcat]').forEach(b=>b.classList.toggle('on',b.dataset.v===v));filterOb1();break;
- case 'obadd':{const n=(S.obQ||'').trim();if(!n)break;const nm=n.charAt(0).toUpperCase()+n.slice(1);if(!SP[nm]){SPORTS.push([nm,'ball','#DDE1E7','Added']);SP[nm]={ic:'ball',c:'#DDE1E7'}}if(!S.ob.sports.includes(nm))S.ob.sports.push(nm);S.obQ='';render();toast(`Added ${nm}. We'll tell you when a game starts.`);break}
  case 'gohow':go('obhow');break;
  case 'signed':S.signed=true;S.sheet=null;if(S.sc==='ob3'){S.stack.push('ob3');S.sc='ob4';render('push')}else go('ob1');break;
  case 'signgate':S.sheet='signin';render();break;
@@ -1217,7 +1214,7 @@ function act(a,v,el){
  case 'obmin':S.ob.min=+v;render();break;
  case 'oblocate':S.ob.locOn=!S.ob.locOn;if(S.ob.locOn)S.ob.home=null;render();if(S.ob.locOn)toast('Location on','pin');break;
  case 'obhome':S.ob.home=v;S.ob.locOn=false;S.nq='';render();break;
- case 'obnewsp':{const [x,k]=v.split('|');S.ob.newSp[x]=k;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el));break}
+ case 'obnewsp':{const [x,k]=v.split('|');S.ob.newSp[x]=k;el.parentNode.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b===el);b.setAttribute('aria-pressed',String(b===el))});break}
  case 'obmoved':S.ob.moved=!S.ob.moved;el.querySelector('.sw').classList.toggle('on',S.ob.moved);ob4Update();break;
  case 'obidea':{const nv=S.ob.ask===v?'':v,x=document.getElementById('ask');el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop');clearInterval(S.tw);
   if(!nv){S.ob.ask='';x.value='';ob4Update();break}
@@ -1242,7 +1239,6 @@ function act(a,v,el){
  case 'checkin':S.checkin=v;S.sheet='shuf:'+v;render();break;
  case 'shufok':if(S.checkin===v)S.checked[v]=true;S.sheet=null;render();break;
  case 'promise':S.promise=true;S.sheet='pair:'+S.pending;render();break;
- case 'watch':if(G[v].live){S.lives[v]='watching'}else if(v==='climb'){S.watching=true}S.sheet='watch:'+v;render();break;
  case 'leave':S.sheet=null;if(S.soon===v)S.soon=null;if(v==='plan'){S.poll.locked=false;S.poll.mine=null}if(v==='climb'){S.story=1;S.again=false}else if(G[v].live)delete S.lives[v];else delete S.joinedOther[v];render();toast('You left the game. Your spot is open again.');break;
  case 'notif':S.unread=false;if(!v)break;{const [k,x]=v.split(':');if(k==='lock')act('go','lock');else if(k==='tab')setTab(x);else if(k==='open')go('game:'+x)}break;
  case 'imhere':if(S.imhere)break;S.imhere=true;render();setTimeout(()=>{if(S.sc==='gameday')go('host')},1300);break;
